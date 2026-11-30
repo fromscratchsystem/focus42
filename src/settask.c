@@ -6,7 +6,7 @@
 /*   By: simmorel <simmorel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 17:03:47 by simmorel          #+#    #+#             */
-/*   Updated: 2026/11/30 16:12:01 by simmorel         ###   ########.fr       */
+/*   Updated: 2026/11/30 20:49:47 by simmorel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,4 +46,3 @@ void	settask_cat(t_task *task, char *cat)
 		free(task->category);
 	task->category = ft_strdup(cat);
 }
-
