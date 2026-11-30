@@ -37,6 +37,7 @@ The application should remain lightweight, easy to use, and entirely accessible 
 | `focus list` | Display all tasks |
 | `focus done <id>` | Mark a task as completed |
 | `focus delete <id>` | Delete a task |
+| `focus set <id> <status>` | set a custom status |
 | `focus today` | Display today's objectives |
 | `focus session` | Record a work session |
 | `focus stats` | Display productivity statistics |
@@ -58,7 +59,7 @@ Each task contains:
 - Category.
 - Priority (low, medium, high).
 - Optional deadline.
-- Status (pending, in progress, completed).
+- Status (TODO, DOING, DONE).
 
 ### Work session tracking
 
