@@ -6,14 +6,14 @@
 /*   By: simmorel <simmorel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:04:49 by simmorel          #+#    #+#             */
-/*   Updated: 2026/11/28 16:02:47 by simmorel         ###   ########.fr       */
+/*   Updated: 2026/11/30 16:14:03 by simmorel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef TASK_H
 # define TASK_H
 # include <time.h>
-# include "libft/libft.h"
+# include "libft.h"
 
 typedef struct s_task
 {

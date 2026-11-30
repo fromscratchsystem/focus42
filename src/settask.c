@@ -6,12 +6,12 @@
 /*   By: simmorel <simmorel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 17:03:47 by simmorel          #+#    #+#             */
-/*   Updated: 2026/11/28 15:31:02 by simmorel         ###   ########.fr       */
+/*   Updated: 2026/11/30 16:12:01 by simmorel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "task.h"
-#include "libft/libft.h"
+#include "libft.h"
 #include <stdlib.h>
 
 void	settask_end(t_task *task, char *end)

@@ -6,12 +6,12 @@
 /*   By: simmorel <simmorel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 14:46:17 by simmorel          #+#    #+#             */
-/*   Updated: 2026/11/30 14:58:55 by simmorel         ###   ########.fr       */
+/*   Updated: 2026/11/30 16:10:38 by simmorel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "task.h"
-#include "libft/libft.h"
+#include "libft.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
