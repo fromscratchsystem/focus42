@@ -170,13 +170,13 @@ The initial development is planned over three days.
 
 **Goal: Build a functional task manager with persistent storage.**
 
-- [ ]Create the project structure.
-- [ ]Define the main data structures (`struct task`).
-- [ ]Implement task creation.
-- [ ]Implement task deletion.
-- [ ]Implement task listing.
-- [ ]Add categories and priorities.
-- [ ]Implement file-based persistence.
+- [x] Create the project structure.
+- [x] Define the main data structures (`struct task`).
+- [x] Implement task creation.
+- [x] Implement task deletion.
+- [x] Implement task listing.
+- [x] Add categories and priorities.
+- [x] Implement file-based persistence.
 
 **C concepts:** structures, pointers, dynamic memory allocation, strings, file I/O.
 
@@ -186,12 +186,12 @@ The initial development is planned over three days.
 
 **Goal: Make the application practical for everyday use.**
 
-- [ ]Implement command-line argument parsing.
-- [ ]Add optional deadlines.
-- [ ]Implement `focus today`.
-- [ ]Implement work session tracking.
-- [ ]Add optional session notes.
-- [ ]Improve input validation and error handling.
+- [x] Implement command-line argument parsing.
+- [x] Add optional deadlines.
+- [ ] Implement `focus today`.
+- [ ] Implement work session tracking.
+- [ ] Add optional session notes.
+- [ ] Improve input validation and error handling.
 
 **C concepts:** `argc`, `argv`, date manipulation, modular programming, error handling.
 
@@ -199,13 +199,13 @@ The initial development is planned over three days.
 
 **Goal: Deliver a stable and usable first version.**
 
-- [ ]Implement basic productivity statistics.
-- [ ]Improve terminal output.
-- [ ]Test edge cases.
-- [ ]Add a Makefile.
-- [ ]Write project documentation.
-- [ ]Check memory management with Valgrind.
-- [ ]Fix compilation warnings.
+- [ ] Implement basic productivity statistics.
+- [ ] Improve terminal output.
+- [ ] Test edge cases.
+- [ ] Add a Makefile.
+- [ ] Write project documentation.
+- [ ] Check memory management with Valgrind.
+- [ ] Fix compilation warnings.
 
 **C concepts:** compilation, debugging, testing, memory management, documentation.
 
