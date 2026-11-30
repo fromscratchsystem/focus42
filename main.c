@@ -6,7 +6,7 @@
 /*   By: simmorel <simmorel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 14:46:17 by simmorel          #+#    #+#             */
-/*   Updated: 2026/11/28 20:22:17 by simmorel         ###   ########.fr       */
+/*   Updated: 2026/11/30 14:58:55 by simmorel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -201,13 +201,15 @@ char	*ft_readline(FILE *f)
 	return (free(buf), free(minibuf), readed);
 }
 
-t_list	*read_tasks(const char *filepath)
+t_list	*read_tasks(void)
 {
 	FILE	*f;
 	t_task	*task;
 	t_list	*lst;
 	char	*line;
+	char	*filepath;
 
+	filepath = ft_strjoin(getenv("HOME"), "/.focus42");
 	f = fopen(filepath, "r+");
 	if (!f)
 		return (NULL);
@@ -223,14 +225,16 @@ t_list	*read_tasks(const char *filepath)
 		free(line);
 	}
 	fclose(f);
-	return (lst);
+	return (free(filepath), lst);
 }
 
-void	save(const char *filepath, t_list *lst)
+void	save(t_list *lst)
 {
 	FILE	*f;
 	t_task	*task;
+	char	*filepath;
 
+	filepath = ft_strjoin(getenv("HOME"), "/.focus42");
 	f = fopen(filepath, "w+");
 	while (lst)
 	{
@@ -242,6 +246,7 @@ void	save(const char *filepath, t_list *lst)
 		lst = lst->next;
 	}
 	fclose(f);
+	free(filepath);
 }
 
 int	isvaliddate(const char *date)
@@ -351,7 +356,7 @@ int	main(int ac, char **av)
 	if (!lst)
 		return (1);
 	last_id = 0;
-	*lst = read_tasks("/home/simmorel/.focus42");
+	*lst = read_tasks();
 	if (!*lst)
 		puts("empty task list");
 	if (*lst)
@@ -406,6 +411,6 @@ int	main(int ac, char **av)
 		}
 		opt = getopt(ac, av, "ad:f:l::");
 	}
-	save("/home/simmorel/.focus42", *lst);
+	save(*lst);
 	return (ft_lstclear(lst, deltask), free(lst), 0);
 }
