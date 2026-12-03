@@ -6,7 +6,7 @@
 /*   By: simmorel <simmorel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:34:02 by simmorel          #+#    #+#             */
-/*   Updated: 2026/12/03 18:44:24 by simmorel         ###   ########.fr       */
+/*   Updated: 2026/12/03 19:52:54 by simmorel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,8 @@
 
 char	*ft_readline(FILE *f);
 int		isvaliddate(const char *date);
-char	*getprompt(char *prompt);
+char	*getprompt(const char *prompt);
 void	parse_args(int ac, char **av, t_list **lst);
+int		get_int(const char *prompt);
 
 #endif

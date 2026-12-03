@@ -6,7 +6,7 @@
 /*   By: simmorel <simmorel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:39:52 by simmorel          #+#    #+#             */
-/*   Updated: 2026/12/03 18:46:00 by simmorel         ###   ########.fr       */
+/*   Updated: 2026/12/03 19:53:19 by simmorel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 #include "check_time.h"
 #include <stdlib.h>
 
-char	*getprompt(char *prompt)
+char	*getprompt(const char *prompt)
 {
 	ft_putstr_fd(prompt, 1);
 	return (ft_readline(stdin));
@@ -85,4 +85,17 @@ void	parse_args(int ac, char **av, t_list **lst)
 		delete_command(lst, ac, av);
 	else if (ft_strncmp("set", av[1], ft_strlen(av[1])) == 0)
 		set_command(lst, ac, av);
+}
+
+int	get_int(const char *prompt)
+{
+	char	*line;
+	int		n;
+
+	if (!prompt)
+		return (0);
+	line = getprompt(prompt);
+	n = ft_atoi(line);
+	free(line);
+	return (n);
 }
