@@ -6,7 +6,7 @@
 /*   By: simmorel <simmorel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 12:14:34 by simmorel          #+#    #+#             */
-/*   Updated: 2026/11/28 16:12:02 by simmorel         ###   ########.fr       */
+/*   Updated: 2026/12/03 17:47:58 by simmorel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,5 +65,7 @@ void			ft_lstiter(t_list *lst, void (*f)(void *));
 t_list			*ft_lstmap(t_list *lst, void *(*f)(void *),
 					void (*del)(void *));
 t_list			*ft_lstgetprev(t_list *head, t_list *target);
+void			ft_lstdelnode(t_list *head, t_list *target,
+					void (*del)(void *));
 
 #endif

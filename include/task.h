@@ -6,7 +6,7 @@
 /*   By: simmorel <simmorel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:04:49 by simmorel          #+#    #+#             */
-/*   Updated: 2026/11/30 16:14:03 by simmorel         ###   ########.fr       */
+/*   Updated: 2026/12/03 17:01:04 by simmorel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,10 @@ void	settask_status(t_task *task, char *status);
 void	settask_title(t_task *task, char *title);
 void	settask_cat(t_task *task, char *cat);
 void	settask_prio(t_task *task, int prio);
+void	settask_no_dup_end(t_task *task, char *end);
+void	settask_no_dup_status(t_task *task, char *status);
+void	settask_no_dup_title(t_task *task, char *title);
+void	settask_no_dup_cat(t_task *task, char *cat);
 t_list	*gettask_byid(t_list *lst, int id);
 char	*ft_gettime(time_t timestamp);
 
