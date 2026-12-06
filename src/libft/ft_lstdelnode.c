@@ -12,13 +12,19 @@
 
 #include "libft.h"
 
-void	ft_lstdelnode(t_list *head, t_list *target, void (*del)(void *))
+void	ft_lstdelnode(t_list **head, t_list *target, void (*del)(void *))
 {
 	t_list	*prev;
 
-	if (!head || !target)
+	if (!*head || !target)
 		return ;
-	prev = ft_lstgetprev(head, target);
+	if (*head == target)
+	{
+		*head = (*head)->next;
+		ft_lstdelone(target, del);
+		return ;
+	}
+	prev = ft_lstgetprev(*head, target);
 	prev->next = target->next;
 	ft_lstdelone(target, del);
 }

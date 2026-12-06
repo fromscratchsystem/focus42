@@ -78,7 +78,7 @@ void	delete_command(t_list **lst, int ac, char **av)
 	if (!tmp)
 		return (ft_putendl_fd("Error: id not found", 2));
 	display_task(tmp->content);
-	ft_lstdelnode(*lst, tmp, deltask);
+	ft_lstdelnode(lst, tmp, deltask);
 }
 
 void	done_command(t_list **lst, int ac, char **av)
