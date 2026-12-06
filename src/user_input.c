@@ -72,7 +72,10 @@ void	parse_args(int ac, char **av, t_list **lst)
 {
 	int		last_id;
 
-	last_id = ((t_task *) ft_lstlast(*lst)->content)->id;
+	if (!*lst)
+		last_id = 0;
+	else
+		last_id = ((t_task *) ft_lstlast(*lst)->content)->id;
 	if (ac == 1)
 		return ;
 	if (ft_strncmp("add", av[1], ft_strlen(av[1])) == 0)
