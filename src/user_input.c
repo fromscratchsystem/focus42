@@ -6,7 +6,7 @@
 /*   By: simmorel <simmorel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:39:52 by simmorel          #+#    #+#             */
-/*   Updated: 2026/12/03 19:53:19 by simmorel         ###   ########.fr       */
+/*   Updated: 2026/12/07 20:31:14 by simmorel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,7 @@ char	*ft_readline(FILE *f)
 	char	*buf;
 	char	*minibuf;
 	char	*readed;
+	char	c;
 
 	buf = ft_calloc(1024, 1);
 	if (!buf)
@@ -45,8 +46,9 @@ char	*ft_readline(FILE *f)
 		}
 		ft_strlcat(buf, minibuf, 1024);
 	}
-	readed = ft_strdup(buf);
-	return (free(buf), free(minibuf), readed);
+	c = EOF;
+	ft_strlcat(buf, &c, 1024);
+	return (free(minibuf), buf);
 }
 
 int	isvaliddate(const char *date)
@@ -75,7 +77,11 @@ void	parse_args(int ac, char **av, t_list **lst)
 	if (!*lst)
 		last_id = 0;
 	else
+	{
+		if (!ft_lstlast(*lst)->content)
+			return ;
 		last_id = ((t_task *) ft_lstlast(*lst)->content)->id;
+	}
 	if (ac == 1)
 		return ;
 	if (ft_strncmp("add", av[1], ft_strlen(av[1])) == 0)

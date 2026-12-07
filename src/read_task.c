@@ -6,7 +6,7 @@
 /*   By: simmorel <simmorel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 18:11:14 by simmorel          #+#    #+#             */
-/*   Updated: 2026/12/03 18:56:03 by simmorel         ###   ########.fr       */
+/*   Updated: 2026/12/07 20:48:51 by simmorel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,32 +14,36 @@
 #include "user_input.h"
 #include "libft.h"
 #include <stdlib.h>
+#include <stdio.h>
 
-t_list	*read_tasks(void)
+t_list	*read_tasks(const char *filepath)
 {
 	FILE	*f;
 	t_task	*task;
 	t_list	*lst;
 	char	*line;
-	char	*filepath;
 
-	filepath = ft_strjoin(getenv("HOME"), "/.focus42");
 	f = fopen(filepath, "r+");
 	if (!f)
 		return (NULL);
 	lst = NULL;
 	line = ft_readline(f);
-	task = parse_line(line);
-	free(line);
-	while (task)
+	while (!ft_strchr(line, EOF))
 	{
-		ft_lstadd_back(&lst, ft_lstnew(task));
-		line = ft_readline(f);
+		if (!*line)
+		{
+			free(line);
+			line = ft_readline(f);
+			continue ;
+		}
 		task = parse_line(line);
 		free(line);
+		line = ft_readline(f);
+		if (task)
+			ft_lstadd_back(&lst, ft_lstnew(task));
 	}
 	fclose(f);
-	return (free(filepath), lst);
+	return (free(line), lst);
 }
 
 t_task	*parse_line(char *line)
